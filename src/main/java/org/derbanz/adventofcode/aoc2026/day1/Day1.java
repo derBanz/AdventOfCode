@@ -1,7 +1,7 @@
 package org.derbanz.adventofcode.aoc2026.day1;
 
 import org.derbanz.adventofcode.support.Day;
-import org.derbanz.adventofcode.support.Inputs;
+import org.derbanz.adventofcode.support.Input;
 
 import java.util.Comparator;
 import java.util.List;
@@ -11,13 +11,13 @@ import java.util.stream.Collectors;
 public class Day1 extends Day {
 
   @Override
-  protected void evaluatePart1(Inputs input) {
+  protected void evaluatePart1(Input input) {
     List<Item> items = getItems(input, true);
     evaluate(items);
   }
 
   @Override
-  protected void evaluatePart2(Inputs input) {
+  protected void evaluatePart2(Input input) {
     List<Item> items = getItems(input, false);
     evaluate(items);
   }
@@ -28,8 +28,8 @@ public class Day1 extends Day {
     printResult(top3.stream().map(Item::itemId).reduce(1, (a, b) -> a * b).toString());
   }
 
-  private List<Item> getItems(Inputs input, boolean sortDesc) {
-    Map<Integer, List<Integer>> groupedMap = input.getInput().getInputByLine().stream().map(Integer::parseInt).collect(Collectors.groupingBy(i -> i));
+  private List<Item> getItems(Input input, boolean sortDesc) {
+    Map<Integer, List<Integer>> groupedMap = input.getInputByLine().stream().map(Integer::parseInt).collect(Collectors.groupingBy(i -> i));
     Comparator<Item> sort = Comparator.comparing(Item::count);
     if (sortDesc) {
       sort = sort.reversed();
