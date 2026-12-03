@@ -24,6 +24,7 @@ wheels/
 pip-wheel-metadata/
 share/python-wheels/
 *.egg-info/
+out/
 .installed.cfg
 *.egg
 MANIFEST

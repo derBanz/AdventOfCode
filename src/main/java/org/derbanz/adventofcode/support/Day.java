@@ -4,9 +4,9 @@ import java.util.Arrays;
 
 public abstract class Day {
 
-  protected abstract void evaluatePart1(Input input);
+  protected abstract void evaluatePart1(Inputs inputs);
 
-  protected abstract void evaluatePart2(Input input);
+  protected abstract void evaluatePart2(Inputs inputs);
 
   protected void printResult(String result) {
     String className = this.getClass().getName();
@@ -16,10 +16,11 @@ public abstract class Day {
   }
 
   public void evaluate(boolean test) {
-    String inputString = InputFactory.read(this.getClass(), test ? "test" : "input");
-    Input input = mapToInput(inputString);
-    evaluatePart1(input);
-    evaluatePart2(input);
+    Inputs inputs = new Inputs();
+    inputs.setInput(mapToInput(InputFactory.readInput(this.getClass())));
+    inputs.setTestInputs(InputFactory.readTestInputs(this.getClass()).stream().map(this::mapToInput).toList());
+    evaluatePart1(inputs);
+    evaluatePart2(inputs);
   }
 
   public void evaluate() {
